@@ -1,6 +1,3 @@
-/* Female Social Work/Services Website Styles */
-
-/* CSS Variables for consistent theming */
 :root {
   --pink: #F7CBCA;
   --light-gray-green: #D0D3D0;
@@ -9,14 +6,14 @@
   --soft-aqua: #B0D7D8;
   --dark-teal-gray: #5D6B6B;
   
-  /* Updated color assignments for better contrast and hierarchy */
+  
   --primary-color: var(--dark-teal-gray);
   --secondary-color: var(--soft-aqua);
   --accent-color: var(--pink);
-  --warm-orange: #FFA726; /* Keeping one warm color for CTAs */
-  --light-purple: #9C27B0; /* Keeping one accent color */
+  --warm-orange: #FFA726; 
+  --light-purple: #9C27B0; 
   --sage-green: var(--light-gray-green);
-  --coral: #FF8A65; /* Keeping coral for alerts/notices */
+  --coral: #FF8A65;
   
   --text-dark: var(--dark-teal-gray);
   --text-light: #718096;
@@ -214,12 +211,7 @@ img {
     align-items: center;
 }
 
-.logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    font-family: 'Playfair Display', serif;
-}
+
 
 .nav-menu {
     display: flex;
@@ -252,7 +244,8 @@ img {
 
 /* Hero Section */
 .hero {
-    min-height: 100vh;
+    height: 100vh;
+    max-height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
