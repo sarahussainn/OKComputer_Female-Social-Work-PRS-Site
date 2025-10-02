@@ -1,0 +1,189 @@
+keeeping in mind the theme of upper page now enhance the next page of the wesite <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Services - Women's Social Services</title>
+    <meta name="description" content="Find comprehensive social services for women including housing, healthcare, legal aid, education, and crisis support.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-female"></i> Women's Services
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="rights.html">Your Rights</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="min-height: 40vh; background: ">
+        <div class="container-services">
+            <div class="hero-content">
+                <h1 class="hero-title" style="font-size: 3rem;">Find the Help You Need</h1>
+                <p class="hero-subtitle" style="font-size: 1.25rem;">
+                    Discover comprehensive services tailored to your specific situation. Filter by category, location, and urgency to find the right support.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Finder -->
+    <section class="services-finder section">
+        <div class="container">
+            <h2 class="section-title">Service Finder</h2>
+            
+            <div class="finder-container">
+                <!-- Filter Panel -->
+                <div class="filter-panel">
+                    <div class="filter-group">
+                        <label for="category-filter">Service Category</label>
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="Housing">Housing Support</option>
+                            <option value="Health">Healthcare</option>
+                            <option value="Legal">Legal Aid</option>
+                            <option value="Employment">Employment</option>
+                            <option value="Crisis Support">Crisis Support</option>
+                            <option value="Education">Education</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="location-filter">Location</label>
+                        <select id="location-filter">
+                            <option value="all">All Locations</option>
+                            <option value="Downtown">Downtown</option>
+                            <option value="City Center">City Center</option>
+                            <option value="Medical District">Medical District</option>
+                            <option value="Business District">Business District</option>
+                            <option value="University Area">University Area</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="urgency-filter">Urgency Level</label>
+                        <select id="urgency-filter">
+                            <option value="all">All Levels</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="service-search">Search Services</label>
+                        <input type="text" id="service-search" placeholder="Search by name or description...">
+                    </div>
+                </div>
+                
+                <!-- Services Container -->
+                <div class="services-container" id="services-container">
+                    <!-- Services will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works section" style="background: var(--bg-white);">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>1. Search & Filter</h3>
+                    <p>Use our comprehensive search and filtering system to find services that match your specific needs, location, and urgency level.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h3>2. Learn More</h3>
+                    <p>Review detailed information about each service including eligibility requirements, contact details, and hours of operation.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>3. Get Connected</h3>
+                    <p>Contact the service provider directly or reach out to our team for assistance in connecting with the right resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Resources -->
+    <section class="emergency-resources section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Emergency Resources</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll" style="background: #FFEBEE;">
+                    <div class="feature-icon" style="color: #C62828;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>National Domestic Violence Hotline</h3>
+                    <p><strong>1-800-799-SAFE (7233)</strong></p>
+                    <p>24/7 confidential support for anyone experiencing domestic violence or seeking resources or information.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: #E3F2FD;">
+                    <div class="feature-icon" style="color: #1565C0;">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Crisis Text Line</h3>
+                    <p><strong>Text HOME to 741741</strong></p>
+                    <p>Free, 24/7 crisis support via text message for anyone in crisis, anywhere in the United States.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: #E8F5E8;">
+                    <div class="feature-icon" style="color: #2E7D32;">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>211 Helpline</h3>
+                    <p><strong>Dial 2-1-1</strong></p>
+                    <p>Connect with local resources for housing, food, healthcare, and other essential services in your community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Women's Social Services. All rights reserved.</p>
+                <p>Empowering women, strengthening communities, and promoting equality for all.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <!-- Add Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 40px;
+      padding: 24px 0;
+    }
+
+    header h1 {
+      font-size: 34px;
+      margin: 0 0 12px 0;
+      color: #222;
+    }
+
+    .profile-image {
+      flex: 0 0 auto;
+    }
+
+    .profile-image img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .profile-text {
+      flex: 1;
+    }
+
+    .status {
+      display: inline-block;
+      background: #d1fae5;
+      color: #059669;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .location {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .profile-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .profile-details {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 24px 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .contact-item i {
+      color: #111;
+      font-size: 14px;
+      width: 19px;
+    }
+
+    .social-icons {
+      margin: 24px 0;
+    }
+
+    .social-icons a {
+      margin-right: 16px;
+      text-decoration: none;
+      color: #444;
+      font-size: 19px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+    .actions {
+      margin: 24px 0;
+    }
+
+    .actions button {
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      margin-right: 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .actions button:hover {
+      background: #333;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .details {
+      display: flex;
+      gap: 48px;
+      font-size: 14px;
+      margin: 24px 0;
+    }
+
+    .details div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .details i {
+      color: #666;
+      width: 19px;
+      text-align: center;
+    }
+
+    .details span {
+      font-weight: 600;
+      color: #222;
+    }
+
+    .skills {
+      margin: 24px 0;
+    }
+
+    .skills h3 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #222;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: #f3f4f6;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin: 6px 0;
+      color: #333;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .skills span:hover {
+      background: #e5e7eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    /* Tabs */
+    .tabs {
+      margin: 40px 0 24px 0;
+      border-bottom: 2px solid #f0f0f0;
+      display: flex;
+      gap: 32px;
+    }
+
+    .tabs button {
+      background: none;
+      border: none;
+      padding: 14px 0;
+      font-size: 14px;
+      cursor: pointer;
+      color: #555;
+      position: relative;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .tabs button:hover {
+      color: #111;
+    }
+
+    .tabs button.active {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .tabs button.active::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #111;
+      border-radius: 3px;
+    }
+
+    /* Content */
+    .tab-content {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.8;
+      display: none;
+      padding: 16px 0 40px 0;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content p {
+      margin-bottom: 20px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .profile-content {
+        flex-direction: column;
+      }
+      
+      .details {
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .tabs {
+        flex-direction: column;
+        gap: 0;
+      }
+      
+      .tabs button {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      
+      header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="profile-image">
+        <img src="profile-pic.jpg" alt="Profile Picture">
+      </div>
+      <div class="profile-text">
+        <h1>Brooklyn Simmons</h1>
+        <div class="status"><i class="fas fa-briefcase"></i> Looking for Work</div>
+        <div class="location"><i class="fas fa-map-marker-alt"></i> Chicago, IL</div>
+            
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>brooklyn@example.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>(123) 456-7890</span>
+          </div>
+        </div>
+        
+    </div>
+    </header>
+
+
+    <div class="profile-content">
+     
+      
+      <div class="profile-details">
+       
+
+        <div class="social-icons">
+          <a href="#"><i class="fas fa-globe"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+
+        <div class="actions">
+          <button><i class="fas fa-paper-plane"></i> Message</button>
+          <button><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+
+        <div class="details">
+          <div>
+            <i class="fas fa-user-tie"></i>
+            <span>Role:</span> Design
+          </div>
+          <div>
+            <i class="fas fa-briefcase"></i>
+            <span>Experience:</span> 10 years
+          </div>
+        </div>
+
+        <div class="skills">
+          <h3>Skills</h3>
+          <div class="skills-container">
+            <span><i class="fas fa-paint-brush"></i> Interaction Design</span>
+            <span><i class="fab fa-figma"></i> Figma</span>
+            <span><i class="fas fa-search"></i> User Research</span>
+            <span><i class="fas fa-universal-access"></i> Accessibility Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="story">
+        <i class="fas fa-book-open"></i> My Story
+      </button>
+      <button class="tab-btn" data-tab="skills">
+        <i class="fas fa-tools"></i> Skills
+      </button>
+      <button class="tab-btn" data-tab="projects">
+        <i class="fas fa-project-diagram"></i> Projects
+      </button>
+      <button class="tab-btn" data-tab="experience">
+        <i class="fas fa-briefcase"></i> Experience
+      </button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div id="story" class="tab-content active">
+      <p>
+        In 20+ years, I've built and led teams, shipped product at scale, and 
+        helped organizations rediscover how to work together.
+      </p>
+      <p>
+        I'm a systems thinker that takes pride in bringing world-class consumer-grade 
+        experiences to business tools and products that tread new territory 
+        or reimagine tired and adequate norms.
+      </p>
+    </div>
+
+    <div id="skills" class="tab-content">
+      <p><i class="fas fa-check-circle"></i> Interaction Design</p>
+      <p><i class="fas fa-check-circle"></i> Figma</p>
+      <p><i class="fas fa-check-circle"></i> User Research</p>
+      <p><i class="fas fa-check-circle"></i> Accessibility Design</p>
+      <p><i class="fas fa-check-circle"></i> Prototyping</p>
+      <p><i class="fas fa-check-circle"></i> User Testing</p>
+    </div>
+
+    <div id="projects" class="tab-content">
+      <p><i class="fas fa-project-diagram"></i> 🌍 Community App Redesign – Led the UX/UI overhaul for a non-profit organization.</p>
+      <p><i class="fas fa-project-diagram"></i> 📚 Online Learning Portal – Built an accessible education platform for 1,000+ students.</p>
+      <p><i class="fas fa-project-diagram"></i> 🏢 Corporate Dashboard – Designed analytics interface for Fortune 500 company.</p>
+    </div>
+
+    <div id="experience" class="tab-content">
+      <p><i class="fas fa-briefcase"></i> Senior Product Designer – Acme Corp (2015 - Present)</p>
+      <p><i class="fas fa-briefcase"></i> UX Researcher – DesignLab (2010 - 2015)</p>
+      <p><i class="fas fa-briefcase"></i> UI Designer – Creative Solutions (2007 - 2010)</p>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your Rights - Women's Social Services</title>
+    <meta name="description" content="Learn about your rights as a woman in the workplace, home, healthcare, and other areas of life. Comprehensive guide to women's legal protections.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-female"></i> Women's Services
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="rights.html" class="active">Your Rights</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="min-height: 40vh;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" style="font-size: 3rem;">Know Your Rights</h1>
+                <p class="hero-subtitle" style="font-size: 1.25rem;">
+                    Understanding your rights is the first step toward empowerment. Learn about the legal protections available to women in all areas of life.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rights Explorer -->
+    <section class="rights-explorer section">
+        <div class="container">
+            <h2 class="section-title">Explore Your Rights</h2>
+            <p style="text-align: center; font-size: 1.125rem; color: var(--text-light); margin-bottom: 3rem;">
+                Select your situation to learn about the specific rights and protections available to you.
+            </p>
+            
+            <div class="situation-selector">
+                <button class="situation-btn active" data-situation="workplace">
+                    <i class="fas fa-briefcase"></i> Workplace
+                </button>
+                <button class="situation-btn" data-situation="home">
+                    <i class="fas fa-home"></i> Home & Family
+                </button>
+                <button class="situation-btn" data-situation="healthcare">
+                    <i class="fas fa-heartbeat"></i> Healthcare
+                </button>
+                <button class="situation-btn" data-situation="education">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </button>
+                <button class="situation-btn" data-situation="legal">
+                    <i class="fas fa-gavel"></i> Legal System
+                </button>
+            </div>
+            
+            <div class="rights-container" id="rights-container">
+                <!-- Rights content will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Rights Overview -->
+    <section class="key-rights section" style="background: var(--bg-white);">
+        <div class="container">
+            <h2 class="section-title">Fundamental Rights Every Woman Should Know</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #E8F5E8, #F3E5F5);">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Equal Protection Under Law</h3>
+                    <p>The Constitution guarantees equal protection and prohibits discrimination based on sex. This applies to all laws and government actions.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #E3F2FD, #F3E5F5);">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Freedom from Violence</h3>
+                    <p>You have the right to live free from domestic violence, sexual assault, and harassment. The law provides protection and remedies.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #FFF3E0, #E8F5E8);">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Economic Rights</h3>
+                    <p>Equal pay for equal work, access to credit, property rights, and protection from economic discrimination and exploitation.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #F3E5F5, #E3F2FD);">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Healthcare Autonomy</h3>
+                    <p>The right to make decisions about your own body, access reproductive healthcare, and receive equal medical treatment.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #E8F5E8, #FFF3E0);">
+                    <div class="feature-icon">
+                        <i class="fas fa-vote-yea"></i>
+                    </div>
+                    <h3>Political Participation</h3>
+                    <p>The right to vote, run for office, and participate fully in civic and political life without discrimination or barriers.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #E3F2FD, #E8F5E8);">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Educational Access</h3>
+                    <p>Equal access to education, protection from discrimination in schools, and opportunities for advancement and training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Library -->
+    <section class="resource-library section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Resource Library</h2>
+            <p style="text-align: center; font-size: 1.125rem; color: var(--text-light); margin-bottom: 2rem;">
+                Download helpful guides, templates, and resources to understand and assert your rights.
+            </p>
+            
+            <div class="resource-controls">
+                <input type="text" id="resource-search" placeholder="Search resources...">
+                <select id="resource-category">
+                    <option value="all">All Categories</option>
+                    <option value="Employment">Employment</option>
+                    <option value="Safety">Safety</option>
+                    <option value="Health">Health</option>
+                    <option value="Legal">Legal</option>
+                    <option value="Economic">Economic</option>
+                    <option value="Education">Education</option>
+                </select>
+            </div>
+            
+            <div class="resource-grid" id="resource-container">
+                <!-- Resources will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Help -->
+    <section class="get-help section" style="background: var(--bg-white);">
+        <div class="container">
+            <h2 class="section-title">Need Legal Help?</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #E8F5E8, #F3E5F5);">
+                    <div class="feature-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Legal Aid Hotline</h3>
+                    <p><strong>1-888-LEGAL-AID</strong></p>
+                    <p>Free legal advice and referrals for women facing discrimination, violence, or other legal issues.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #E3F2FD, #F3E5F5);">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Find Legal Aid Office</h3>
+                    <p>Locate the nearest legal aid organization in your area for in-person assistance and representation.</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Find Office</button>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" style="background: linear-gradient(135deg, #FFF3E0, #E8F5E8);">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Schedule Consultation</h3>
+                    <p>Book a free consultation with a legal professional to discuss your situation and explore your options.</p>
+                    <button class="btn btn-secondary" style="margin-top: 1rem;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Women's Social Services. All rights reserved.</p>
+                <p>Empowering women, strengthening communities, and promoting equality for all.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+</html>
