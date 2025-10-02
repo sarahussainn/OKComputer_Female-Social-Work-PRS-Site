@@ -256,7 +256,8 @@ img {
     display: flex;
     align-items: center;
     position: relative;
-    background: rgb(131, 200, 209);
+    background: var(--soft-aqua);
+    
     color: white;
     text-align: center;
     padding-top: 80px;
@@ -280,7 +281,9 @@ img {
     color: white;
     line-height: 1.4;
 }
-
+.hero img{
+    max-width: 70px;
+}
 .hero-buttons {
     display: flex;
     gap: 1rem;
@@ -437,7 +440,7 @@ img {
 
 .service-category {
     background: var(--bg-gradient);
-    color: var(--text-white);
+    color: var(--text-gray);
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
     font-size: 0.875rem;
