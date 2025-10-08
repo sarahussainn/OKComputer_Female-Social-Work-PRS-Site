@@ -1,0 +1,2868 @@
+/* ===== CSS RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* SDG-Aligned Color Palette */
+    --primary-gender-equality: #EF402D;
+    --primary-education: #C5192D;
+    --primary-economic-growth: #A21942;
+    
+    --secondary-teal: #00C4B3;
+    --secondary-purple: #6B4C9A;
+    --secondary-gold: #F9B233;
+    
+    --neutral-dark: #2C3E50;
+    --neutral-medium: #7F8C8D;
+    --neutral-light: #ECF0F1;
+    --neutral-white: #FFFFFF;
+    
+    --semantic-success: #27AE60;
+    --semantic-warning: #F39C12;
+    --semantic-error: #E74C3C;
+    --semantic-info: #3498DB;
+    
+    /* Typography */
+    --font-english: 'Inter', sans-serif;
+    --font-headings: 'Poppins', sans-serif;
+    --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastalikh Urdu', 'Arial Unicode MS', sans-serif;
+    
+    /* Font Sizes */
+    --h1: 3rem;
+    --h2: 2.5rem;
+    --h3: 2rem;
+    --h4: 1.5rem;
+    --h5: 1.25rem;
+    --h6: 1rem;
+    --body-large: 1.125rem;
+    --body: 1rem;
+    --body-small: 0.875rem;
+    --caption: 0.75rem;
+    
+    /* Spacing Scale (8px base unit) */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-16: 4rem;    /* 64px */
+    --space-20: 5rem;    /* 80px */
+    --space-24: 6rem;    /* 96px */
+    --space-32: 8rem;    /* 128px */
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+    
+    /* Z-index Scale */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-english);
+    font-size: var(--body);
+    line-height: 1.6;
+    color: var(--neutral-dark);
+    background-color: var(--neutral-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== ACCESSIBILITY ===== */
+.skip-nav {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--primary-gender-equality);
+    color: var(--neutral-white);
+    padding: 8px;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    z-index: var(--z-tooltip);
+    transition: top var(--transition-fast);
+}
+
+.skip-nav:focus {
+    top: 6px;
+}
+
+/* Focus styles */
+*:focus {
+    outline: 2px solid var(--primary-gender-equality);
+    outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headings);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-dark);
+}
+
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+h4 { font-size: var(--h4); }
+h5 { font-size: var(--h5); }
+h6 { font-size: var(--h6); }
+
+p {
+    margin-bottom: var(--space-4);
+    color: var(--neutral-medium);
+}
+
+a {
+    color: var(--primary-gender-equality);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-education);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--space-8);
+    }
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-english);
+    font-size: var(--body);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 44px; /* Touch target minimum */
+    justify-content: center;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--primary-gender-equality);
+    color: var(--neutral-white);
+    border-color: var(--primary-gender-equality);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-education);
+    border-color: var(--primary-education);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-teal);
+    color: var(--neutral-white);
+    border-color: var(--secondary-teal);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--secondary-purple);
+    border-color: var(--secondary-purple);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-gender-equality);
+    border-color: var(--primary-gender-equality);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background-color: var(--primary-gender-equality);
+    color: var(--neutral-white);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-large {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--body-large);
+}
+
+.btn-small {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--body-small);
+}
+
+/* ===== HEADER & NAVIGATION ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--neutral-white);
+    box-shadow: var(--shadow-sm);
+    z-index: var(--z-fixed);
+    transition: all var(--transition-fast);
+}
+
+.navbar {
+    padding: var(--space-4) 0;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-headings);
+    font-size: var(--h5);
+    font-weight: 700;
+    color: var(--primary-gender-equality);
+    text-decoration: none;
+}
+
+.nav-brand .logo i {
+    font-size: var(--h4);
+}
+
+.nav-menu {
+    display: none;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: var(--space-8);
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    color: var(--neutral-dark);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--primary-gender-equality);
+    background-color: var(--neutral-light);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background-color: var(--neutral-white);
+    border: 1px solid var(--neutral-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all var(--transition-fast);
+    z-index: var(--z-dropdown);
+    list-style: none;
+    padding: var(--space-2) 0;
+}
+
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    margin: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    color: var(--neutral-dark);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--neutral-light);
+    color: var(--primary-gender-equality);
+}
+
+.nav-user {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* Mobile Menu Toggle */
+.nav-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    padding: var(--space-2);
+}
+
+.nav-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--neutral-dark);
+    border-radius: 2px;
+    transition: all var(--transition-fast);
+}
+
+.nav-toggle.active .bar:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.nav-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.active .bar:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--primary-gender-equality) 0%, var(--primary-education) 100%);
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+    padding: var(--space-20) 0;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.hero-title {
+    font-size: var(--h1);
+    color: var(--neutral-white);
+    margin-bottom: var(--space-6);
+    line-height: 1.1;
+}
+
+.hero-title .highlight {
+    color: var(--secondary-gold);
+    display: block;
+}
+
+.hero-description {
+    font-size: var(--body-large);
+    color: var(--neutral-white);
+    margin-bottom: var(--space-8);
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+.hero-image {
+    display: none;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: var(--space-20) 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-16);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-header h2 {
+    font-size: var(--h2);
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.section-header p {
+    font-size: var(--body-large);
+    color: var(--neutral-medium);
+}
+
+.section-footer {
+    text-align: center;
+    margin-top: var(--space-12);
+}
+
+/* ===== SDG ALIGNMENT SECTION ===== */
+.sdg-alignment {
+    background-color: var(--neutral-light);
+}
+
+.sdg-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.sdg-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal);
+}
+
+.sdg-card:hover {
+    transform: translateY(-5px);
+}
+
+.sdg-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+    font-size: var(--h3);
+    color: var(--neutral-white);
+}
+
+.sdg-icon.sdg-4 {
+    background-color: var(--primary-education);
+}
+
+.sdg-icon.sdg-5 {
+    background-color: var(--primary-gender-equality);
+}
+
+.sdg-icon.sdg-8 {
+    background-color: var(--primary-economic-growth);
+}
+
+.sdg-card h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.sdg-card p {
+    color: var(--neutral-medium);
+}
+
+/* ===== CORE VALUES SECTION ===== */
+.values-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.value-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--neutral-light);
+    transition: all var(--transition-normal);
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-gender-equality);
+}
+
+.value-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--secondary-teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+    font-size: var(--h4);
+    color: var(--neutral-white);
+}
+
+.value-card h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.value-card p {
+    color: var(--neutral-medium);
+}
+
+/* ===== FEATURES SECTION ===== */
+.features {
+    background-color: var(--neutral-light);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.feature-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-gender-equality);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    font-size: var(--h4);
+    color: var(--neutral-white);
+}
+
+.feature-card h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.feature-card p {
+    color: var(--neutral-medium);
+    margin-bottom: var(--space-6);
+}
+
+.feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.feature-link:hover {
+    color: var(--primary-education);
+    gap: var(--space-3);
+}
+
+/* ===== STATISTICS SECTION ===== */
+.statistics {
+    background: linear-gradient(135deg, var(--primary-gender-equality) 0%, var(--primary-education) 100%);
+    color: var(--neutral-white);
+}
+
+.statistics .section-header h2,
+.statistics .section-header p {
+    color: var(--neutral-white);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+}
+
+.stat-card {
+    text-align: center;
+    padding: var(--space-8);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-number {
+    font-size: var(--h1);
+    font-weight: 700;
+    color: var(--secondary-gold);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-headings);
+}
+
+.stat-label {
+    font-size: var(--body);
+    color: var(--neutral-white);
+    opacity: 0.9;
+}
+
+/* ===== SUCCESS STORIES PREVIEW ===== */
+.success-stories-preview {
+    background-color: var(--neutral-light);
+}
+
+.stories-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.story-card {
+    background-color: var(--neutral-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.story-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.story-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.story-card:hover .story-image img {
+    transform: scale(1.05);
+}
+
+.story-content {
+    padding: var(--space-6);
+}
+
+.story-content h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+}
+
+.story-role {
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+}
+
+.story-quote {
+    font-style: italic;
+    color: var(--neutral-medium);
+    margin-bottom: var(--space-6);
+    line-height: 1.7;
+}
+
+.story-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.story-link:hover {
+    color: var(--primary-education);
+    gap: var(--space-3);
+}
+
+/* ===== NEWSLETTER SECTION ===== */
+.newsletter {
+    background: linear-gradient(135deg, var(--secondary-teal) 0%, var(--secondary-purple) 100%);
+    color: var(--neutral-white);
+}
+
+.newsletter-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: center;
+    text-align: center;
+}
+
+.newsletter-text h2 {
+    color: var(--neutral-white);
+    margin-bottom: var(--space-4);
+}
+
+.newsletter-text p {
+    color: var(--neutral-white);
+    opacity: 0.9;
+    font-size: var(--body-large);
+}
+
+.newsletter-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.form-group input {
+    padding: var(--space-4);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--body);
+    background-color: var(--neutral-white);
+    color: var(--neutral-dark);
+    transition: all var(--transition-fast);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary-gold);
+    box-shadow: 0 0 0 3px rgba(249, 178, 51, 0.1);
+}
+
+.newsletter-privacy {
+    font-size: var(--body-small);
+    color: var(--neutral-white);
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color: var(--neutral-dark);
+    color: var(--neutral-white);
+    padding: var(--space-16) 0 var(--space-8);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-headings);
+    font-size: var(--h5);
+    font-weight: 700;
+    color: var(--primary-gender-equality);
+    margin-bottom: var(--space-4);
+}
+
+.footer-logo i {
+    font-size: var(--h4);
+}
+
+.footer-description {
+    color: var(--neutral-light);
+    margin-bottom: var(--space-6);
+    line-height: 1.7;
+}
+
+.social-links {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    background-color: var(--neutral-medium);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-white);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+    background-color: var(--primary-gender-equality);
+    transform: translateY(-2px);
+}
+
+.footer-section h3 {
+    color: var(--neutral-white);
+    margin-bottom: var(--space-6);
+    font-size: var(--h6);
+    font-weight: 600;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: var(--space-3);
+}
+
+.footer-links a {
+    color: var(--neutral-light);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--primary-gender-equality);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--neutral-medium);
+    padding-top: var(--space-8);
+}
+
+.footer-bottom-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+    text-align: center;
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: var(--space-6);
+}
+
+.footer-bottom-links a {
+    color: var(--neutral-light);
+    text-decoration: none;
+    font-size: var(--body-small);
+    transition: color var(--transition-fast);
+}
+
+.footer-bottom-links a:hover {
+    color: var(--primary-gender-equality);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (min-width: 768px) {
+    .nav-menu {
+        display: block;
+    }
+    
+    .nav-user {
+        display: flex;
+    }
+    
+    .nav-toggle {
+        display: none;
+    }
+    
+    .hero-content {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+    
+    .hero-text {
+        text-align: left;
+    }
+    
+    .hero-cta {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    .hero-image {
+        display: block;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    .sdg-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .stories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .newsletter-content {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+    
+    .newsletter-form {
+        margin: 0;
+    }
+    
+    .form-group {
+        flex-direction: row;
+    }
+    
+    .form-group input {
+        flex: 1;
+    }
+    
+    .footer-content {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 1024px) {
+    .values-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .hero-title {
+        font-size: 4rem;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animation classes */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+
+.hidden { display: none; }
+.visible { display: block; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ===== PAGE HEADER STYLES ===== */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-gender-equality) 0%, var(--primary-education) 100%);
+    color: var(--neutral-white);
+    padding: var(--space-20) 0 var(--space-16);
+    margin-top: 80px; /* Account for fixed header */
+}
+
+.page-header-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    font-size: var(--body-small);
+}
+
+.breadcrumb a {
+    color: var(--neutral-white);
+    opacity: 0.8;
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+}
+
+.breadcrumb a:hover {
+    opacity: 1;
+}
+
+.breadcrumb i {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+.page-header h1 {
+    font-size: var(--h1);
+    color: var(--neutral-white);
+    margin-bottom: var(--space-4);
+}
+
+.page-description {
+    font-size: var(--body-large);
+    color: var(--neutral-white);
+    opacity: 0.9;
+    line-height: 1.7;
+}
+
+/* ===== MISSION & VISION STYLES ===== */
+.mission-vision {
+    padding: var(--space-20) 0;
+}
+
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+}
+
+.mission-card,
+.vision-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-12);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--neutral-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-gender-equality), var(--secondary-teal));
+}
+
+.vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-purple), var(--secondary-gold));
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-gender-equality), var(--primary-education));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    font-size: var(--h3);
+    color: var(--neutral-white);
+}
+
+.mission-card h2,
+.vision-card h2 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-6);
+}
+
+.mission-highlights,
+.vision-goals {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.highlight-item,
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background-color: var(--neutral-light);
+    border-radius: var(--radius-md);
+}
+
+.highlight-item i,
+.goal-item i {
+    color: var(--primary-gender-equality);
+    font-size: var(--h6);
+}
+
+/* ===== CORE VALUES DETAILED STYLES ===== */
+.core-values-detailed {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.values-detailed-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.value-detailed-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.value-detailed-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.value-detailed-card .value-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--secondary-teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    font-size: var(--h4);
+    color: var(--neutral-white);
+}
+
+.value-detailed-card h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.value-features {
+    list-style: none;
+    margin-top: var(--space-6);
+}
+
+.value-features li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+    color: var(--neutral-medium);
+}
+
+.value-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--semantic-success);
+    font-weight: bold;
+}
+
+/* ===== SDG ALIGNMENT DETAILED STYLES ===== */
+.sdg-alignment-detailed {
+    padding: var(--space-20) 0;
+}
+
+.sdg-detailed-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.sdg-detailed-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--primary-gender-equality);
+}
+
+.sdg-detailed-card .sdg-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    font-size: var(--h3);
+    color: var(--neutral-white);
+}
+
+.sdg-description {
+    font-size: var(--body-large);
+    color: var(--neutral-medium);
+    margin-bottom: var(--space-6);
+    line-height: 1.7;
+}
+
+.sdg-initiatives h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.sdg-initiatives ul {
+    list-style: none;
+}
+
+.sdg-initiatives li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+    color: var(--neutral-medium);
+}
+
+.sdg-initiatives li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--primary-gender-equality);
+    font-weight: bold;
+}
+
+/* ===== IMPACT METRICS STYLES ===== */
+.impact-metrics {
+    background: linear-gradient(135deg, var(--primary-gender-equality) 0%, var(--primary-education) 100%);
+    color: var(--neutral-white);
+    padding: var(--space-20) 0;
+}
+
+.impact-metrics .section-header h2,
+.impact-metrics .section-header p {
+    color: var(--neutral-white);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.metric-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all var(--transition-normal);
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.metric-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--secondary-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-4);
+    font-size: var(--h4);
+    color: var(--neutral-white);
+}
+
+.metric-number {
+    font-size: var(--h1);
+    font-weight: 700;
+    color: var(--secondary-gold);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-headings);
+}
+
+.metric-label {
+    font-size: var(--body-large);
+    color: var(--neutral-white);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+.metric-description {
+    font-size: var(--body-small);
+    color: var(--neutral-white);
+    opacity: 0.8;
+}
+
+/* ===== CTA SECTION STYLES ===== */
+.cta-section {
+    background: linear-gradient(135deg, var(--secondary-teal) 0%, var(--secondary-purple) 100%);
+    color: var(--neutral-white);
+    padding: var(--space-20) 0;
+}
+
+.cta-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    color: var(--neutral-white);
+    margin-bottom: var(--space-6);
+}
+
+.cta-content p {
+    font-size: var(--body-large);
+    color: var(--neutral-white);
+    opacity: 0.9;
+    margin-bottom: var(--space-8);
+    line-height: 1.7;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+/* ===== ISLAMIC FRAMEWORK STYLES ===== */
+.islamic-foundation {
+    padding: var(--space-20) 0;
+}
+
+.foundation-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.foundation-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+}
+
+.intro-text h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-6);
+}
+
+.intro-text p {
+    font-size: var(--body-large);
+    line-height: 1.7;
+    margin-bottom: var(--space-8);
+}
+
+.scholar-endorsement {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background-color: var(--neutral-light);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--semantic-success);
+}
+
+.endorsement-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--semantic-success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-white);
+    font-size: var(--h6);
+}
+
+.endorsement-text h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+}
+
+.endorsement-text p {
+    color: var(--neutral-medium);
+    margin: 0;
+    font-size: var(--body-small);
+}
+
+.intro-image {
+    display: none;
+}
+
+.foundation-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== QURANIC REFERENCES STYLES ===== */
+.quranic-references {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.quranic-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.quranic-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-right: 4px solid var(--primary-gender-equality);
+}
+
+.quranic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--neutral-light);
+}
+
+.surah-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.surah-name {
+    font-weight: 600;
+    color: var(--neutral-dark);
+}
+
+.verse-number {
+    font-size: var(--body-small);
+    color: var(--neutral-medium);
+}
+
+.verification-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background-color: var(--semantic-success);
+    color: var(--neutral-white);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--body-small);
+    font-weight: 500;
+}
+
+.arabic-text {
+    margin-bottom: var(--space-6);
+}
+
+.arabic-text p {
+    font-size: var(--h5);
+    text-align: right;
+    direction: rtl;
+    font-family: var(--font-urdu);
+    color: var(--neutral-dark);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.translation,
+.interpretation {
+    margin-bottom: var(--space-6);
+}
+
+.translation h4,
+.interpretation h4 {
+    color: var(--primary-gender-equality);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.translation p,
+.interpretation p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== HADITH COLLECTION STYLES ===== */
+.hadith-collection {
+    padding: var(--space-20) 0;
+}
+
+.hadith-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.hadith-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--secondary-teal);
+}
+
+.hadith-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--neutral-light);
+}
+
+.hadith-source {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.source-name {
+    font-weight: 600;
+    color: var(--neutral-dark);
+}
+
+.hadith-number {
+    font-size: var(--body-small);
+    color: var(--neutral-medium);
+}
+
+.hadith-text {
+    margin-bottom: var(--space-6);
+}
+
+.hadith-text p {
+    font-size: var(--body-large);
+    font-style: italic;
+    color: var(--neutral-dark);
+    line-height: 1.7;
+    margin: 0;
+    padding: var(--space-4);
+    background-color: var(--neutral-light);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--secondary-teal);
+}
+
+.hadith-interpretation h4 {
+    color: var(--secondary-teal);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.hadith-interpretation p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== HISTORICAL EXAMPLES STYLES ===== */
+.historical-examples {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.historical-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.historical-card {
+    background-color: var(--neutral-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.historical-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.historical-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.historical-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.historical-card:hover .historical-image img {
+    transform: scale(1.05);
+}
+
+.historical-content {
+    padding: var(--space-6);
+}
+
+.historical-content h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+}
+
+.historical-period {
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+}
+
+.historical-achievement {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin-bottom: var(--space-6);
+}
+
+.historical-impact h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+    font-size: var(--h6);
+}
+
+.historical-impact p {
+    color: var(--neutral-medium);
+    margin: 0;
+    font-size: var(--body-small);
+}
+
+/* ===== MISCONCEPTIONS STYLES ===== */
+.misconceptions {
+    padding: var(--space-20) 0;
+}
+
+.misconceptions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.misconception-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--semantic-error);
+}
+
+.misconception-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+}
+
+.misconception-header h3 {
+    color: var(--semantic-error);
+    margin: 0;
+    font-size: var(--h6);
+}
+
+.misconception-icon {
+    color: var(--semantic-error);
+    font-size: var(--h4);
+}
+
+.misconception-content h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+    font-size: var(--h5);
+}
+
+.clarification h5 {
+    color: var(--semantic-success);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.clarification p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== SCHOLAR ENDORSEMENTS STYLES ===== */
+.scholar-endorsements {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.endorsements-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.endorsement-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    gap: var(--space-6);
+    align-items: flex-start;
+}
+
+.scholar-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.scholar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scholar-info h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+}
+
+.scholar-title {
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+}
+
+.endorsement-text p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+    font-style: italic;
+}
+
+/* ===== ISLAMIC RESOURCES STYLES ===== */
+.islamic-resources {
+    padding: var(--space-20) 0;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.resource-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.resource-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-gender-equality);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+    font-size: var(--h4);
+    color: var(--neutral-white);
+}
+
+.resource-card h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-4);
+}
+
+.resource-card p {
+    color: var(--neutral-medium);
+    margin-bottom: var(--space-6);
+    line-height: 1.7;
+}
+
+/* ===== RESPONSIVE DESIGN FOR NEW PAGES ===== */
+@media (min-width: 768px) {
+    .mission-vision-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .values-detailed-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sdg-detailed-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cta-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .foundation-intro {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .intro-image {
+        display: block;
+    }
+    
+    .quranic-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hadith-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .historical-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .misconceptions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .endorsements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .resources-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .values-detailed-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .historical-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .resources-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ===== QUICK NAVIGATION STYLES ===== */
+.quick-nav {
+    background-color: var(--neutral-light);
+    padding: var(--space-16) 0;
+}
+
+.quick-nav-content h2 {
+    text-align: center;
+    margin-bottom: var(--space-12);
+    color: var(--neutral-dark);
+}
+
+.quick-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+.quick-nav-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.quick-nav-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+    color: inherit;
+}
+
+.quick-nav-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-gender-equality);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-white);
+    font-size: var(--h6);
+    flex-shrink: 0;
+}
+
+.quick-nav-card h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+    font-size: var(--h6);
+}
+
+.quick-nav-card p {
+    color: var(--neutral-medium);
+    margin: 0;
+    font-size: var(--body-small);
+}
+
+/* ===== QURANIC FOUNDATION STYLES ===== */
+.quranic-foundation {
+    padding: var(--space-20) 0;
+}
+
+.quranic-verses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.verse-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-right: 4px solid var(--primary-gender-equality);
+    transition: all var(--transition-normal);
+}
+
+.verse-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.verse-card.featured {
+    border-right-color: var(--secondary-gold);
+    background: linear-gradient(135deg, var(--neutral-white) 0%, #fefefe 100%);
+}
+
+.verse-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--neutral-light);
+}
+
+.verse-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.surah-name {
+    font-weight: 600;
+    color: var(--neutral-dark);
+}
+
+.verse-number {
+    font-size: var(--body-small);
+    color: var(--neutral-medium);
+}
+
+.verification-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background-color: var(--semantic-success);
+    color: var(--neutral-white);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--body-small);
+    font-weight: 500;
+}
+
+.arabic-text {
+    margin-bottom: var(--space-6);
+}
+
+.arabic-text p {
+    font-size: var(--h5);
+    text-align: right;
+    direction: rtl;
+    font-family: var(--font-urdu);
+    color: var(--neutral-dark);
+    line-height: 1.8;
+    margin: 0;
+    padding: var(--space-4);
+    background-color: var(--neutral-light);
+    border-radius: var(--radius-md);
+}
+
+.translation,
+.interpretation {
+    margin-bottom: var(--space-6);
+}
+
+.translation h4,
+.interpretation h4 {
+    color: var(--primary-gender-equality);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.translation p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+    font-size: var(--body-large);
+}
+
+.interpretation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.interpretation li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+    color: var(--neutral-medium);
+    line-height: 1.6;
+}
+
+.interpretation li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--primary-gender-equality);
+    font-weight: bold;
+}
+
+/* ===== HADITH EVIDENCE STYLES ===== */
+.hadith-evidence {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.hadith-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.hadith-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--secondary-teal);
+    transition: all var(--transition-normal);
+}
+
+.hadith-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hadith-card.primary {
+    border-left-color: var(--primary-gender-equality);
+    background: linear-gradient(135deg, var(--neutral-white) 0%, #fefefe 100%);
+}
+
+.hadith-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--neutral-light);
+}
+
+.hadith-source {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.source-name {
+    font-weight: 600;
+    color: var(--neutral-dark);
+}
+
+.hadith-number {
+    font-size: var(--body-small);
+    color: var(--neutral-medium);
+}
+
+.hadith-text {
+    margin-bottom: var(--space-6);
+}
+
+.hadith-text p {
+    font-size: var(--body-large);
+    font-style: italic;
+    color: var(--neutral-dark);
+    line-height: 1.7;
+    margin: 0;
+    padding: var(--space-4);
+    background-color: var(--neutral-light);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--secondary-teal);
+}
+
+.hadith-interpretation h4 {
+    color: var(--secondary-teal);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.hadith-interpretation p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== HISTORICAL TIMELINE STYLES ===== */
+.historical-examples {
+    padding: var(--space-20) 0;
+}
+
+.historical-timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.historical-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--primary-gender-equality);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: var(--space-16);
+    display: flex;
+    align-items: center;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.timeline-year {
+    background-color: var(--primary-gender-equality);
+    color: var(--neutral-white);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: var(--body-small);
+    white-space: nowrap;
+}
+
+.timeline-content {
+    width: 45%;
+    padding: 0 var(--space-4);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-left: auto;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-right: auto;
+}
+
+.historical-card {
+    background-color: var(--neutral-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.historical-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.historical-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.historical-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.historical-card:hover .historical-image img {
+    transform: scale(1.05);
+}
+
+.historical-info {
+    padding: var(--space-6);
+}
+
+.historical-info h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+}
+
+.historical-period {
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+}
+
+.historical-achievement {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin-bottom: var(--space-6);
+}
+
+.historical-impact h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.historical-impact ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.historical-impact li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+    color: var(--neutral-medium);
+    line-height: 1.6;
+}
+
+.historical-impact li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--semantic-success);
+    font-weight: bold;
+}
+
+/* ===== SCHOLARLY PERSPECTIVES STYLES ===== */
+.scholarly-perspectives {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.scholars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+.scholar-card {
+    background-color: var(--neutral-white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    gap: var(--space-6);
+    align-items: flex-start;
+    transition: all var(--transition-normal);
+}
+
+.scholar-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.scholar-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.scholar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scholar-info h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+}
+
+.scholar-title {
+    color: var(--primary-gender-equality);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+}
+
+.scholar-quote {
+    margin-bottom: var(--space-6);
+}
+
+.scholar-quote p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin: 0;
+    font-style: italic;
+    font-size: var(--body-large);
+}
+
+.scholar-credentials h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-3);
+    font-size: var(--h6);
+}
+
+.scholar-credentials ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.scholar-credentials li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+    color: var(--neutral-medium);
+    line-height: 1.6;
+}
+
+.scholar-credentials li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--primary-gender-equality);
+    font-weight: bold;
+}
+
+/* ===== MISCONCEPTIONS ACCORDION STYLES ===== */
+.misconceptions-detailed {
+    padding: var(--space-20) 0;
+}
+
+.misconceptions-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.misconception-item {
+    background-color: var(--neutral-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--space-6);
+    overflow: hidden;
+}
+
+.misconception-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-6);
+    cursor: pointer;
+    background-color: var(--neutral-light);
+    transition: background-color var(--transition-fast);
+}
+
+.misconception-question:hover {
+    background-color: #e8e8e8;
+}
+
+.misconception-question h3 {
+    color: var(--semantic-error);
+    margin: 0;
+    font-size: var(--h6);
+}
+
+.misconception-question i {
+    color: var(--semantic-error);
+    transition: transform var(--transition-fast);
+}
+
+.misconception-item.active .misconception-question i {
+    transform: rotate(180deg);
+}
+
+.misconception-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-normal);
+}
+
+.misconception-item.active .misconception-answer {
+    max-height: 1000px;
+}
+
+.clarification {
+    padding: var(--space-6);
+}
+
+.clarification h4 {
+    color: var(--semantic-success);
+    margin-bottom: var(--space-4);
+    font-size: var(--h6);
+}
+
+.clarification p {
+    color: var(--neutral-medium);
+    line-height: 1.7;
+    margin-bottom: var(--space-6);
+}
+
+.evidence h5 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-3);
+    font-size: var(--body-small);
+    font-weight: 600;
+}
+
+.evidence ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.evidence li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+    color: var(--neutral-medium);
+    line-height: 1.6;
+}
+
+.evidence li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--semantic-success);
+    font-weight: bold;
+}
+
+/* ===== ISLAMIC RESOURCES DETAILED STYLES ===== */
+.islamic-resources-detailed {
+    background-color: var(--neutral-light);
+    padding: var(--space-20) 0;
+}
+
+.resources-categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+}
+
+.resource-category h3 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-8);
+    text-align: center;
+    font-size: var(--h4);
+}
+
+.resource-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+.resource-item {
+    background-color: var(--neutral-white);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    transition: all var(--transition-normal);
+}
+
+.resource-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.resource-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-gender-equality);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-white);
+    font-size: var(--h6);
+    flex-shrink: 0;
+}
+
+.resource-info {
+    flex: 1;
+}
+
+.resource-info h4 {
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-2);
+    font-size: var(--h6);
+}
+
+.resource-info p {
+    color: var(--neutral-medium);
+    margin-bottom: var(--space-3);
+    line-height: 1.6;
+    font-size: var(--body-small);
+}
+
+.resource-meta {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.resource-format,
+.resource-size,
+.resource-pages,
+.resource-duration {
+    background-color: var(--neutral-light);
+    color: var(--neutral-medium);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--caption);
+    font-weight: 500;
+}
+
+.resource-actions {
+    flex-shrink: 0;
+}
+
+/* ===== RESPONSIVE DESIGN FOR ISLAMIC RIGHTS PAGE ===== */
+@media (min-width: 768px) {
+    .quick-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quranic-verses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hadith-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .scholars-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .resource-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .quick-nav-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .quranic-verses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hadith-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .scholars-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .resource-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .historical-timeline::before {
+        left: 30px;
+    }
+    
+    .timeline-item {
+        flex-direction: row !important;
+    }
+    
+    .timeline-marker {
+        left: 30px;
+        transform: translateX(-50%);
+    }
+    
+    .timeline-content {
+        width: calc(100% - 80px);
+        margin-left: 80px !important;
+        margin-right: 0 !important;
+    }
+    
+    .scholar-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .resource-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .resource-meta {
+        justify-content: center;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .header,
+    .footer,
+    .btn,
+    .nav-toggle {
+        display: none;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+    
+    .hero {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+    
+    section {
+        padding: 1rem 0;
+    }
+}
